@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attack Types Information</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('/static/images/purple_image.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4a007e;
+            margin-bottom: 20px;
+        }
+
+        .attack-line {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .highlight-title {
+            font-weight: bold;
+            color: #7b17c2;
+            font-size: 18px;
+        }
+
+        .highlight-prevention {
+            font-weight: bold;
+            color: #cf55e8;
+        }
+
+        a.back-button {
+            display: block;
+            width: 250px;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: center;
+            background: linear-gradient(115deg, #cf55e8, #7b17c2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: opacity 0.3s ease;
+        }
+
+        a.back-button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Attack Types and Prevention</h2>
+        <div>
+            {% for line in content.split('\n') %}
+                {% set stripped = line.strip() %}
+                {% if not stripped %}
+                    <!-- Do nothing for empty lines to eliminate excess spacing -->
+                {% elif stripped.startswith(('1.', '2.', '3.', '4.', '5.', '6.', '7.', '8.', '9.', '10.', '11.', '12.', '13.', '14.', '15.', '16.', '17.', '18.', '19.', '20.', '21.', '22.', '23.', '24.')) %}
+                    <p class="attack-line highlight-title">{{ stripped }}</p>
+                {% elif stripped.lower().startswith('prevention') %}
+                    <p class="attack-line highlight-prevention">{{ stripped }}</p>
+                {% else %}
+                    <p class="attack-line">{{ stripped }}</p>
+                {% endif %}
+                <br>
+            {% endfor %}
+            
+        </div>
+        <a href="{{ url_for('take_input') }}" class="back-button">Back to Prediction Page</a>
+    </div>
+</body>
+</html>

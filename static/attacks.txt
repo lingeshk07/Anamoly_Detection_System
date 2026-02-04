@@ -1,0 +1,143 @@
+1. back (DoS)
+Description: A "back" attack installs a backdoor on the target machine, allowing unauthorized remote access. It mimics normal services to avoid detection. Attackers can gain full control without the user’s knowledge.
+Prevention:
+    Use intrusion detection systems (IDS) to monitor and alert on unusual access patterns.
+    Regularly patch and update all services to fix known backdoor vulnerabilities.
+
+2. buffer_overflow (U2R)
+Description: Buffer overflow occurs when a program writes more data to a buffer than it can handle. This allows attackers to overwrite adjacent memory and execute arbitrary code. It's often used to gain unauthorized root access.
+Prevention:
+    Implement bounds checking in code.
+    Use modern compilers with built-in protection (e.g., StackGuard, ASLR).
+
+3. ftp_write (R2L)
+Description: The attacker gains write access to an anonymous FTP server and uploads malicious files. These files can later be used for further exploitation or backdoors.
+Prevention:
+    Disable anonymous FTP or limit permissions.
+    Monitor FTP logs for unauthorized file uploads.
+
+4. guess_passwd (R2L)
+Description: This brute-force attack repeatedly guesses passwords for a valid account. It’s a simple yet effective method to gain unauthorized access.
+Prevention:
+    Implement account lockout after multiple failed attempts.
+    Use strong password policies and multi-factor authentication.
+
+5. imap (R2L)
+Description: Targets vulnerabilities in the IMAP protocol, often through buffer overflows or weak authentication. The goal is to gain access to user mailboxes.
+Prevention:
+    Keep IMAP services patched and updated.
+    Disable unused email services and enforce secure login.
+
+6. ipsweep (Probe)
+Description: The attacker scans a range of IP addresses to discover live hosts. It's a precursor to targeted attacks.
+Prevention:
+    Monitor for scanning behavior using IDS.
+    Use firewalls to limit responses to unnecessary ping or probe requests.
+
+7. land (DoS)
+Description: The attacker sends a spoofed packet with the source and destination IP addresses set to the victim’s IP. This causes system crashes or reboots.
+Prevention:
+    Patch OS vulnerabilities that allow land attacks.
+    Use firewalls to block malformed packets.
+
+8. loadmodule (U2R)
+Description: Exploits system calls to load malicious kernel modules, giving attackers root access. Often uses buffer overflow as the entry point.
+Prevention:
+    Disable dynamic loading of kernel modules if not needed.
+    Regularly audit and monitor system calls and permissions.
+
+9. multihop (R2L)
+Description: The attacker connects to a compromised system to hop through multiple systems to hide their identity.
+Prevention:
+    Monitor for unusual SSH or remote access chains.
+    Use firewalls and access control lists to restrict lateral movement.
+
+10. neptune (DoS)
+Description: A SYN flood attack that overwhelms the target by sending many half-open TCP connections, exhausting server resources.
+Prevention:
+    Use SYN cookies or increase backlog queue size.
+    Deploy firewalls or load balancers to detect and drop malicious traffic.
+
+11. nmap (Probe)
+Description: A popular tool for port scanning, nmap is used by attackers to detect open ports and services.
+Prevention:
+    Use port knocking or limit port exposure.
+    Monitor for repeated scan patterns and block offending IPs.
+
+12. perl (U2R)
+Description: Involves exploiting Perl scripts to escalate privileges, often through command injection or unsafe evaluations.
+Prevention:
+    Sanitize all user input in Perl scripts.
+    Avoid using eval() on user-supplied data.
+
+13. phf (R2L)
+Description: Exploits a vulnerability in old versions of the PHF CGI script to execute remote commands.
+Prevention:
+    Remove or disable outdated CGI scripts.
+    Use web application firewalls (WAF) to block known exploits.
+
+14. pod (DoS)
+Description: Sends malformed ping packets (Ping of Death) that crash or freeze the target system.
+Prevention:
+    Patch systems against known IP protocol vulnerabilities.
+    Use IDS/IPS to detect and block abnormal packet sizes.
+
+15. portsweep (Probe)
+Description: Scans a single system across many ports to find open or vulnerable services.
+Prevention:
+    Enable port scan detection in firewalls or IDS.
+    Disable unused ports and services.
+
+16. rootkit (U2R)
+Description: A rootkit hides its presence and allows persistent root-level access to the attacker. It modifies system files and logs to avoid detection.
+Prevention:
+    Use rootkit scanners and integrity checkers.
+    Boot from trusted media for system integrity checks.
+
+17. satan (Probe)
+Description: SATAN is a vulnerability scanner that probes systems for known weaknesses. It provides a comprehensive network map for potential exploitation.
+Prevention:
+    Keep all software and services up-to-date.
+    Use IDS to detect and alert on scanning tools.
+
+18. smurf (DoS)
+Description: The attacker sends ICMP requests to a broadcast address with the victim’s IP as the source, flooding the victim with replies.
+Prevention:
+    Disable IP-directed broadcasts on routers.
+    Configure systems to ignore ICMP replies.
+
+19. spy (R2L)
+Description: Spyware or remote tools are used to eavesdrop on user activity from a remote location.
+Prevention:
+    Use anti-spyware tools and endpoint protection.
+    Educate users on not installing unverified software.
+
+20. teardrop (DoS)
+Description: Malformed fragmented packets are sent that crash systems due to improper reassembly, mainly affecting older OSes.
+Prevention:
+    Update and patch systems to handle malformed packets properly.
+    Filter abnormal fragments at the network perimeter.
+
+21. warezclient (R2L)
+Description: The attacker downloads illegal software or data from compromised FTP servers.
+Prevention:
+    Monitor FTP activity for unusual file transfers.
+    Enforce strict access control and file permission settings.
+
+22. warezmaster (R2L)
+Description: Similar to warezclient, but the attacker uploads pirated software to an FTP server.
+Prevention:
+    Disable write permissions on anonymous FTP.
+    Audit file uploads and configure alerts for suspicious activity.
+
+23. normal (Normal)
+Description: Represents legitimate network activity without any malicious intent. It's used as a baseline in intrusion detection.
+Prevention:
+    Not applicable. But keep IDS trained to distinguish between normal and abnormal traffic.
+    Regularly update normal behavior baselines.
+
+24. unknown (Unknown)
+Description: Unrecognized traffic that does not match known attack signatures. Could be new, evolving threats.
+Prevention:
+    Use behavior-based anomaly detection.
+    Continuously update threat intelligence databases.

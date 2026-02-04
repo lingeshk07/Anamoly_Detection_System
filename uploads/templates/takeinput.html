@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Data for Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('/static/images/purple_image.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background-color: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button,
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(115deg, #cf55e8, #7b17c2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 15px;
+            transition: background 0.3s ease;
+        }
+        button:hover,
+        input[type="submit"]:hover {
+            opacity: 0.9;
+        }
+        .prediction {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4a007e;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Enter Data for Prediction</h2>
+
+        <form method="POST" action="/takeinput">
+            <label for="input_data">Enter the feature values (comma-separated):</label>
+            <input type="text" id="input_data" name="input_data" placeholder="value1, value2, ..., value41" required>
+            <input type="submit" value="Predict">
+        </form>
+
+        {% if prediction is not none %}
+            <div class="prediction">Prediction: {{ prediction }}</div>
+        {% endif %}
+
+        <form method="GET" action="/view_log_dashboard">
+            <button type="submit">View Prediction Log</button>
+        </form>
+
+        <form method="GET" action="/attack_info">
+            <button type="submit">Show Attack Types</button>
+        </form>
+    </div>
+</body>
+</html>
